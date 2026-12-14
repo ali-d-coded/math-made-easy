@@ -1,0 +1,24 @@
+# Settings come from .env next to this file (see README). Nothing secret is built into the image.
+services:
+  math-made-easy:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_FIREBASE_API_KEY: ${NEXT_PUBLIC_FIREBASE_API_KEY:-}
+        NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN:-}
+        NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${NEXT_PUBLIC_FIREBASE_PROJECT_ID:-}
+    container_name: math-made-easy
+    restart: unless-stopped
+    # Must be able to read the key file.
+    user: ${RUN_AS:-node}
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase.json
+    volumes:
+      - ${FIREBASE_KEY_FILE:?set FIREBASE_KEY_FILE in .env}:/run/secrets/firebase.json:ro
+    ports:
+      # Loopback only: nginx in front provides HTTPS.
+      - "127.0.0.1:${APP_PORT:-3002}:3000"
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"

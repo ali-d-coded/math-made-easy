@@ -42,7 +42,17 @@ while playing. That is over 100 hours of continuous play a day, across all playe
 Stay on standard Firebase Authentication. If you upgrade the project to "Identity Platform", Spark
 limits it to [3,000 daily active users](https://firebase.google.com/docs/auth/limits).
 
-## Deploy on your own server (Node 22 or newer)
+## Deploy with Docker (what the live site uses)
+
+    git clone https://github.com/ali-d-coded/math-made-easy && cd math-made-easy
+    # .env: the three NEXT_PUBLIC_FIREBASE_* values, plus
+    #   FIREBASE_KEY_FILE=/path/outside/the/project/key.json
+    #   RUN_AS=1001:1001      # uid:gid that owns the key file
+    docker compose up -d --build
+
+Put a reverse proxy in front of 127.0.0.1:3002. To update: `git pull && docker compose up -d --build`.
+
+## Deploy without Docker (Node 22 or newer)
 
 Copy the project (without `node_modules`, `.next`, `.data`) and put the key file outside it.
 
